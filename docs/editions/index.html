@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Protobuf Editions | ScalaPB</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" name="twitter:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" property="og:url" content="https://scalapb.github.io/docs/editions"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Protobuf Editions | ScalaPB"><meta data-rh="true" name="description" content="Protobuf Editions let you select schema behavior through feature settings, such"><meta data-rh="true" property="og:description" content="Protobuf Editions let you select schema behavior through feature settings, such"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://scalapb.github.io/docs/editions"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/editions" hreflang="en"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/editions" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Protobuf Editions","item":"https://scalapb.github.io/docs/editions"}]}</script><link rel="stylesheet" href="/assets/css/styles.28ce62b1.css">
-<script src="/assets/js/runtime~main.339517d8.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5d4cf7e5.js" defer="defer"></script>
 <script src="/assets/js/main.4015e1a4.js" defer="defer"></script>
 </head>
 <body>
@@ -140,11 +140,12 @@ interoperability rather than the generated Scala API.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="limitations-and-conformance">Limitations and conformance<a href="#limitations-and-conformance" class="hash-link" aria-label="Direct link to Limitations and conformance" title="Direct link to Limitations and conformance" translate="no">​</a></h2>
 <p>ScalaPB tests stable Editions with binary, JSON and text conformance suites, plus
 actual Edition 2024 and 2026 schemas in end-to-end tests. Descriptor semantics
-are shared across JVM, Scala.js and Scala Native. Some upstream conformance cases
-remain unsupported:</p>
+are shared across JVM, Scala.js and Scala Native. The following registration requirements and limitations apply:</p>
 <ul>
-<li class="">Message-valued text extensions require explicit registration of their payload
-companions. Scalar text extensions are not currently supported.</li>
+<li class="">Text extensions declared outside the message&#x27;s file require registration of
+their declaration file (or a message companion from that file). Message-valued
+extensions also require their payload companions. See
+<a class="" href="/docs/generated-code#extensions-in-text-format">extensions in text format</a>.</li>
 <li class="">Binary extensions remain in unknown fields until interpreted. String extension
 accessors enforce the schema&#x27;s UTF-8 policy when reading a value; parsing a
 message alone does not validate every extension occurrence.</li>

@@ -167,8 +167,8 @@
                         <a href="Tokenizer.html" title="">Tokenizer</a>
                       </li><li class="current-entities indented2">
                         <a class="object" href="TypeRegistry$.html" title=""></a>
-                        <a class="class" href="" title="Explicitly registered payload types for expanded Any values and message-valued extensions."></a>
-                        <a href="" title="Explicitly registered payload types for expanded Any values and message-valued extensions.">TypeRegistry</a>
+                        <a class="class" href="" title="Registered payload types and extension declaration files for text format."></a>
+                        <a href="" title="Registered payload types and extension declaration files for text format.">TypeRegistry</a>
                       </li>
               </ul>
             </div>
@@ -199,7 +199,7 @@
       </h4>
 
       
-          <div id="comment" class="fullcommenttop"><div class="comment cmt"><p>Explicitly registered payload types for expanded Any values and message-valued extensions.</p></div><div class="toggleContainer block">
+          <div id="comment" class="fullcommenttop"><div class="comment cmt"><p>Registered payload types and extension declaration files for text format.</p></div><div class="toggleContainer block">
           <span class="toggle">
             Linear Supertypes
           </span>
@@ -304,6 +304,25 @@
       </span>
       
       <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd>AnyRef → Any</dd></dl></div>
+    </li><li name="scalapb.textformat.TypeRegistry#addFile" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="addFile(file:scalapb.descriptors.FileDescriptor):scalapb.textformat.TypeRegistry"></a><a id="addFile(FileDescriptor):TypeRegistry"></a>
+      <span class="permalink">
+      <a href="../../scalapb/textformat/TypeRegistry.html#addFile(file:scalapb.descriptors.FileDescriptor):scalapb.textformat.TypeRegistry" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">addFile</span><span class="params">(<span name="file">file: <a href="../descriptors/FileDescriptor.html" class="extype" name="scalapb.descriptors.FileDescriptor">FileDescriptor</a></span>)</span><span class="result">: <a href="" class="extype" name="scalapb.textformat.TypeRegistry">TypeRegistry</a></span>
+      </span>
+      
+      <p class="shortcomment cmt">Makes extensions declared in this file available to text parsing and printing.</p><div class="fullcomment"><div class="comment cmt"><p>Makes extensions declared in this file available to text parsing and printing. Message-valued
+extensions additionally require their payload companion via addMessage. The containing
+message's file and files of registered messages are included automatically.
+</p></div></div>
     </li><li name="scalapb.textformat.TypeRegistry#addMessage" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
       <a id="addMessage[T&lt;:scalapb.GeneratedMessage](companion:scalapb.GeneratedMessageCompanion[T]):scalapb.textformat.TypeRegistry"></a><a id="addMessage[T&lt;:GeneratedMessage](GeneratedMessageCompanion[T]):TypeRegistry"></a>
       <span class="permalink">
