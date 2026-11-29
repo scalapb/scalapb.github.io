@@ -164,7 +164,7 @@
         <span class="kind">class</span>
       </span>
       <span class="symbol">
-        <span class="name">ProtoInputStream</span><span class="tparams">[<span name="T">T &lt;: <a href="../GeneratedMessage.html" class="extype" name="scalapb.GeneratedMessage">GeneratedMessage</a></span>]</span><span class="result"> extends <span class="extype" name="java.io.InputStream">InputStream</span></span>
+        <span class="name">ProtoInputStream</span><span class="tparams">[<span name="T">T &lt;: <a href="../GeneratedMessage.html" class="extype" name="scalapb.GeneratedMessage">GeneratedMessage</a></span>]</span><span class="result"> extends <span class="extype" name="java.io.InputStream">InputStream</span> with <span class="extype" name="io.grpc.Drainable">Drainable</span></span>
       </span>
       </h4>
 
@@ -176,7 +176,7 @@ https://github.com/grpc/grpc-java/blob/master/protobuf-lite/src/main/java/io/grp
           <span class="toggle">
             Linear Supertypes
           </span>
-          <div class="superTypes hiddenContent"><span class="extype" name="java.io.InputStream">InputStream</span>, <span class="extype" name="java.io.Closeable">Closeable</span>, <span class="extype" name="java.lang.AutoCloseable">AutoCloseable</span>, <a href="../../scala/index.html#AnyRef=Object" class="extmbr" name="scala.AnyRef">AnyRef</a>, <span class="extype" name="scala.Any">Any</span></div>
+          <div class="superTypes hiddenContent"><span class="extype" name="io.grpc.Drainable">Drainable</span>, <span class="extype" name="java.io.InputStream">InputStream</span>, <span class="extype" name="java.io.Closeable">Closeable</span>, <span class="extype" name="java.lang.AutoCloseable">AutoCloseable</span>, <a href="../../scala/index.html#AnyRef=Object" class="extmbr" name="scala.AnyRef">AnyRef</a>, <span class="extype" name="scala.Any">Any</span></div>
         </div></div>
         
 
@@ -202,7 +202,7 @@ https://github.com/grpc/grpc-java/blob/master/protobuf-lite/src/main/java/io/grp
                   <span class="filtertype">Inherited<br />
                   </span>
                   <ol id="linearization">
-                    <li class="in" name="scalapb.grpc.ProtoInputStream"><span>ProtoInputStream</span></li><li class="in" name="java.io.InputStream"><span>InputStream</span></li><li class="in" name="java.io.Closeable"><span>Closeable</span></li><li class="in" name="java.lang.AutoCloseable"><span>AutoCloseable</span></li><li class="in" name="scala.AnyRef"><span>AnyRef</span></li><li class="in" name="scala.Any"><span>Any</span></li>
+                    <li class="in" name="scalapb.grpc.ProtoInputStream"><span>ProtoInputStream</span></li><li class="in" name="io.grpc.Drainable"><span>Drainable</span></li><li class="in" name="java.io.InputStream"><span>InputStream</span></li><li class="in" name="java.io.Closeable"><span>Closeable</span></li><li class="in" name="java.lang.AutoCloseable"><span>AutoCloseable</span></li><li class="in" name="scala.AnyRef"><span>AnyRef</span></li><li class="in" name="scala.Any"><span>Any</span></li>
                   </ol>
                 </div><div class="ancestors">
               <span class="filtertype"></span>
@@ -374,6 +374,22 @@ https://github.com/grpc/grpc-java/blob/master/protobuf-lite/src/main/java/io/grp
     </span>)</span>
               
         </dd></dl></div>
+    </li><li name="scalapb.grpc.ProtoInputStream#drainTo" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
+      <a id="drainTo(target:java.io.OutputStream):Int"></a><a id="drainTo(OutputStream):Int"></a>
+      <span class="permalink">
+      <a href="../../scalapb/grpc/ProtoInputStream.html#drainTo(target:java.io.OutputStream):Int" title="Permalink">
+        <i class="material-icons"></i>
+      </a>
+    </span>
+      <span class="modifier_kind">
+        <span class="modifier"></span>
+        <span class="kind">def</span>
+      </span>
+      <span class="symbol">
+        <span class="name">drainTo</span><span class="params">(<span name="target">target: <span class="extype" name="java.io.OutputStream">OutputStream</span></span>)</span><span class="result">: <span class="extype" name="scala.Int">Int</span></span>
+      </span>
+      
+      <div class="fullcomment"><dl class="attributes block"> <dt>Definition Classes</dt><dd><a href="" class="extype" name="scalapb.grpc.ProtoInputStream">ProtoInputStream</a> → Drainable</dd></dl></div>
     </li><li name="scala.AnyRef#eq" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
       <a id="eq(x$1:AnyRef):Boolean"></a><a id="eq(AnyRef):Boolean"></a>
       <span class="permalink">
@@ -792,7 +808,9 @@ https://github.com/grpc/grpc-java/blob/master/protobuf-lite/src/main/java/io/grp
         </div>
 
         <div id="inheritedMembers">
-        <div class="parent" name="java.io.InputStream">
+        <div class="parent" name="io.grpc.Drainable">
+              <h3>Inherited from <span class="extype" name="io.grpc.Drainable">Drainable</span></h3>
+            </div><div class="parent" name="java.io.InputStream">
               <h3>Inherited from <span class="extype" name="java.io.InputStream">InputStream</span></h3>
             </div><div class="parent" name="java.io.Closeable">
               <h3>Inherited from <span class="extype" name="java.io.Closeable">Closeable</span></h3>
