@@ -761,7 +761,7 @@ message elements count individually, not cumulatively.
       </span>
       
       
-    </li><li name="scalapb.TextFormat#printToString" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
+    </li><li name="scalapb.TextFormat#printToString" visbl="pub" class="indented0 " data-isabs="false" fullComment="yes" group="Ungrouped">
       <a id="printToString(m:scalapb.GeneratedMessage,typeRegistry:scalapb.textformat.TypeRegistry,printUnknownFields:Boolean):String"></a><a id="printToString(GeneratedMessage,TypeRegistry,Boolean):String"></a>
       <span class="permalink">
       <a href="../scalapb/TextFormat$.html#printToString(m:scalapb.GeneratedMessage,typeRegistry:scalapb.textformat.TypeRegistry,printUnknownFields:Boolean):String" title="Permalink">
@@ -776,8 +776,11 @@ message elements count individually, not cumulatively.
         <span class="name">printToString</span><span class="params">(<span name="m">m: <a href="GeneratedMessage.html" class="extype" name="scalapb.GeneratedMessage">GeneratedMessage</a></span>, <span name="typeRegistry">typeRegistry: <a href="textformat/TypeRegistry.html" class="extype" name="scalapb.textformat.TypeRegistry">TypeRegistry</a></span>, <span name="printUnknownFields">printUnknownFields: <span class="extype" name="scala.Boolean">Boolean</span></span>)</span><span class="result">: <span class="extype" name="scala.Predef.String">String</span></span>
       </span>
       
-      <p class="shortcomment cmt">Prints scalar extensions from known declaration files and message-valued extensions whose
-payload types are explicitly registered.</p>
+      <p class="shortcomment cmt">Expands Any values whose payload types are registered.</p><div class="fullcomment"><div class="comment cmt"><p>Expands Any values whose payload types are registered. Prints scalar extensions from known
+declaration files and message-valued extensions whose payload types are explicitly registered.
+Any values with unregistered types or invalid payloads retain their ordinary field
+representation.
+</p></div></div>
     </li><li name="scalapb.TextFormat#printToString" visbl="pub" class="indented0 " data-isabs="false" fullComment="no" group="Ungrouped">
       <a id="printToString(m:scalapb.GeneratedMessage,printUnknownFields:Boolean):String"></a><a id="printToString(GeneratedMessage,Boolean):String"></a>
       <span class="permalink">
