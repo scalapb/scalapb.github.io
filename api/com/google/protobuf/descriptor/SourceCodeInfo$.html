@@ -364,13 +364,33 @@
     file.message_type(3)     // 4, 3
         .options()           // 7
         .my_opt()            // 10101
-  Sub-locations corresponding to the interpreted option's corresponding
-  <code>UninterpretedOption</code> are also appended to the interpreted option, which
-  deviates from the actual FileDescriptorProto path. E.g.:
-    [ 4, 3, 7, 10101, 2 ]
-  refers to the option name <code>(my_opt)</code>, and:
-    [ 4, 3, 7, 10101, 7 ]
-  refers to the &quot;foo&quot; string value of the option.</p></dd><dt class="param">span</dt><dd class="cmt"><p>
+  Option parts, e.g. name and value are also appended using field numbers
+  from <code>UninterpretedOption</code>, which deviates from the actual
+  FileDescriptorProto path and uses negative values.
+  E.g., for <code>(my_opt) = &quot;foo&quot;</code> the name <code>(my_opt)</code> is:
+    [ 4, 3, 7, 10101, -2 ]
+  where -2 is negative of <code>UninterpretedOption.name</code>.
+  The value &quot;foo&quot; is:
+    [ 4, 3, 7, 10101, -7 ]
+  where -7 is the negative of <code>UninterpretedOption.string_value</code>.
+  For complex options (e.g., &quot;(my_opt) = {a: 100}&quot;), the path
+  will include -UninterpretedOption.aggregate_value (field number -8) as a
+  marker for each level of nesting.
+  For example, given:
+    option (my_opt) = {a: 100};
+  The path for the <code>a</code> identifier would look like:
+    [ 4, 3, 7, 10101, -8, 1, -2 ]
+  And for the value 100:
+    [ 4, 3, 7, 10101, -8, 1, -4 ]
+  Where:
+    -8: UninterpretedOption.aggregate_value marker
+     1: The field number of &quot;a&quot; inside &quot;my_opt&quot;
+    -2: UninterpretedOption.name
+    -4: UninterpretedOption.positive_int_value
+  We use negative values for UninterpretedOption due to keep it backward
+  compatible with pre-existing undocumented behavior where options using
+  dot-notation (e.g. <code>(my_opt).a = 100</code>) also produce a path like
+  [ 4, 3, 7, 10101, 1] that spans the entire option.</p></dd><dt class="param">span</dt><dd class="cmt"><p>
   Always has exactly three or four elements: start line, start column,
   end line (optional, otherwise assumed same as start line), end column.
   These are packed into a single field for efficiency.  Note that line

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Protobuf Editions | ScalaPB</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" name="twitter:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" property="og:url" content="https://scalapb.github.io/docs/editions"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Protobuf Editions | ScalaPB"><meta data-rh="true" name="description" content="Protobuf Editions let you select schema behavior through feature settings, such"><meta data-rh="true" property="og:description" content="Protobuf Editions let you select schema behavior through feature settings, such"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://scalapb.github.io/docs/editions"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/editions" hreflang="en"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/editions" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Protobuf Editions","item":"https://scalapb.github.io/docs/editions"}]}</script><link rel="stylesheet" href="/assets/css/styles.7df0cc36.css">
-<script src="/assets/js/runtime~main.b4d91bb0.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.a8c694fc.js" defer="defer"></script>
 <script src="/assets/js/main.f3df97a7.js" defer="defer"></script>
 </head>
 <body>
@@ -54,8 +54,8 @@ See <a class="" href="/docs/installation">installation</a> for build configurati
 
 
 
-<table><thead><tr><th>Edition</th><th>Minimum upstream protoc</th><th>Changes introduced by the edition</th></tr></thead><tbody><tr><td>2023</td><td>27.0</td><td>Feature settings for presence, enums, encoding and UTF-8 validation.</td></tr><tr><td>2024</td><td>32.0</td><td>Option imports, naming and visibility rules, and new Java naming options.</td></tr><tr><td>2026</td><td>36.0</td><td>Stricter visibility, naming and structure limits, with compatibility overrides.</td></tr></tbody></table>
-<p>ScalaPB&#x27;s toolchain uses protobuf <strong>36.2</strong>, including protoc, protobuf-java and
+<table><thead><tr><th>Edition</th><th>Minimum upstream protoc</th><th>Changes introduced by the edition</th></tr></thead><tbody><tr><td>2023</td><td>27.0</td><td>Feature settings for presence, enums, encoding and UTF-8 validation.</td></tr><tr><td>2024</td><td>32.0</td><td>Option imports, naming and visibility rules, and new Java naming options.</td></tr><tr><td>2026</td><td>36.0</td><td>Stricter visibility, naming and structure limits, and custom enum value names in ProtoJSON.</td></tr></tbody></table>
+<p>ScalaPB&#x27;s toolchain uses protobuf <strong>37.0</strong>, including protoc, protobuf-java and
 its bundled descriptors. The minimum versions in the table indicate when
 upstream protoc added each edition&#x27;s syntax. Generated Java code still requires
 a compatible protobuf-java runtime; see the upstream
@@ -149,6 +149,10 @@ extensions also require their payload companions. See
 <li class="">Binary extensions remain in unknown fields until interpreted. String extension
 accessors enforce the schema&#x27;s UTF-8 policy when reading a value; parsing a
 message alone does not validate every extension occurrence.</li>
+<li class="">ScalaPB ships <code>google/protobuf/json_options.proto</code> and
+<code>google/protobuf/json_enumvalue_options.proto</code>. <code>EnumValueDescriptor.jsonName</code>
+exposes the configured <code>(pb.enumvalue.json).string</code> or the declared name.
+scalapb-json4s 1.0.0-alpha.4 uses declared names when parsing and printing.</li>
 <li class="">Required submessages are validated per occurrence when parsing repeated
 occurrences of a singular message field, before all occurrences are merged.</li>
 </ul>
