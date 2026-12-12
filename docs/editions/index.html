@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Protobuf Editions | ScalaPB</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" name="twitter:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" property="og:url" content="https://scalapb.github.io/docs/editions"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Protobuf Editions | ScalaPB"><meta data-rh="true" name="description" content="Protobuf Editions let you select schema behavior through feature settings, such"><meta data-rh="true" property="og:description" content="Protobuf Editions let you select schema behavior through feature settings, such"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://scalapb.github.io/docs/editions"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/editions" hreflang="en"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/editions" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Protobuf Editions","item":"https://scalapb.github.io/docs/editions"}]}</script><link rel="stylesheet" href="/assets/css/styles.7df0cc36.css">
-<script src="/assets/js/runtime~main.245ed06c.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.722103db.js" defer="defer"></script>
 <script src="/assets/js/main.f3df97a7.js" defer="defer"></script>
 </head>
 <body>
@@ -24,8 +24,8 @@ declaration:</p>
 <p>With the default ScalaPB options, both fields have explicit presence and are
 represented as <code>Option[String]</code> and <code>Option[Int]</code>. This lets you distinguish an
 unset <code>age</code> from an explicitly set value of <code>0</code>.</p>
-<p>Use ScalaPB <code>1.0.0-alpha.8</code> for both the generator and runtime. If you use
-<a class="" href="/docs/json">JSON support</a>, pair it with scalapb-json4s <code>1.0.0-alpha.4</code>.
+<p>Use ScalaPB <code>1.0.0</code> for both the generator and runtime. If you use
+<a class="" href="/docs/json">JSON support</a>, pair it with scalapb-json4s <code>1.0.0</code>.
 Upgrade the generator and runtime together, then regenerate your Scala sources.
 See <a class="" href="/docs/installation">installation</a> for build configuration.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="choosing-an-edition-and-protoc-version">Choosing an edition and protoc version<a href="#choosing-an-edition-and-protoc-version" class="hash-link" aria-label="Direct link to Choosing an edition and protoc version" title="Direct link to Choosing an edition and protoc version" translate="no">​</a></h3>
@@ -56,7 +56,9 @@ See <a class="" href="/docs/installation">installation</a> for build configurati
 
 <table><thead><tr><th>Edition</th><th>Minimum upstream protoc</th><th>Changes introduced by the edition</th></tr></thead><tbody><tr><td>2023</td><td>27.0</td><td>Feature settings for presence, enums, encoding and UTF-8 validation.</td></tr><tr><td>2024</td><td>32.0</td><td>Option imports, naming and visibility rules, and new Java naming options.</td></tr><tr><td>2026</td><td>36.0</td><td>Stricter visibility, naming and structure limits, and custom enum value names in ProtoJSON.</td></tr></tbody></table>
 <p>ScalaPB&#x27;s toolchain uses protobuf <strong>37.0</strong>, including protoc, protobuf-java and
-its bundled descriptors. The minimum versions in the table indicate when
+its bundled descriptors. For sbt, select that protoc release in <code>build.sbt</code>.</p>
+<div class="language-scala codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#183431;--prism-background-color:#f4f7f7"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-scala codeBlock_bY9V thin-scrollbar" style="color:#183431;background-color:#f4f7f7"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#183431"><span class="token plain">PB</span><span class="token punctuation">.</span><span class="token plain">protocVersion </span><span class="token operator" style="color:#6849a5">:</span><span class="token operator" style="color:#6849a5">=</span><span class="token plain"> </span><span class="token string" style="color:#087366">&quot;4.37.0&quot;</span><br></div></code></pre></div></div>
+<p>The minimum versions in the table indicate when
 upstream protoc added each edition&#x27;s syntax. Generated Java code still requires
 a compatible protobuf-java runtime; see the upstream
 <a href="https://protobuf.dev/support/version-support/" target="_blank" rel="noopener noreferrer" class="">version support guidance</a>.
@@ -152,7 +154,8 @@ message alone does not validate every extension occurrence.</li>
 <li class="">ScalaPB ships <code>google/protobuf/json_options.proto</code> and
 <code>google/protobuf/json_enumvalue_options.proto</code>. <code>EnumValueDescriptor.jsonName</code>
 exposes the configured <code>(pb.enumvalue.json).string</code> or the declared name.
-scalapb-json4s 1.0.0-alpha.4 uses declared names when parsing and printing.</li>
+scalapb-json4s 1.0.0 prints the configured name and accepts both spellings
+when parsing.</li>
 <li class="">Required submessages are validated per occurrence when parsing repeated
 occurrences of a singular message field, before all occurrences are merged.</li>
 </ul>

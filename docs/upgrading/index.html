@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Upgrade guide | ScalaPB</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" name="twitter:image" content="https://scalapb.github.io/img/scalapb-social-light.png"><meta data-rh="true" property="og:url" content="https://scalapb.github.io/docs/upgrading"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Upgrade guide | ScalaPB"><meta data-rh="true" name="description" content="Before upgrading"><meta data-rh="true" property="og:description" content="Before upgrading"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://scalapb.github.io/docs/upgrading"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/upgrading" hreflang="en"><link data-rh="true" rel="alternate" href="https://scalapb.github.io/docs/upgrading" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Upgrading","item":"https://scalapb.github.io/docs/upgrading"}]}</script><link rel="stylesheet" href="/assets/css/styles.7df0cc36.css">
-<script src="/assets/js/runtime~main.245ed06c.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.722103db.js" defer="defer"></script>
 <script src="/assets/js/main.f3df97a7.js" defer="defer"></script>
 </head>
 <body>
@@ -17,12 +17,13 @@
 <a class="" href="/docs/common-protos">Common Protos</a> support the ScalaPB release line you select.</p>
 <p>Regenerate your Scala sources after changing the generator version. For managed
 sources, run <code>sbt clean compile</code>. If you check generated sources into your project,
-regenerate those files too; <code>sbt clean</code> does not remove them.</p>
+regenerate those files too.</p>
 <p>The <a href="https://github.com/scalapb/ScalaPB/blob/master/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="">changelog</a>
 lists changes for each release, including maintenance releases and prereleases.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="migrating-to-scalapb-1x">Migrating to ScalaPB 1.x<a href="#migrating-to-scalapb-1x" class="hash-link" aria-label="Direct link to Migrating to ScalaPB 1.x" title="Direct link to Migrating to ScalaPB 1.x" translate="no">​</a></h2>
-<p>ScalaPB 1.x is currently a prerelease line. Review the notes for the particular
-version you are adopting, especially when upgrading between alpha releases.</p>
+<p>Use ScalaPB 1.0.0 for both generation and runtime. Regenerate all sources and
+recompile their consumers. With sbt, use sbt-protoc 1.1.0 and follow the
+<a class="" href="/docs/installation">installation guide</a> to align protoc and protobuf-java.</p>
 <ul>
 <li class=""><strong>Scala 3 sources:</strong> <code>scala3Sources = true</code> now generates Scala 3-only syntax,
 including named <code>given</code> definitions. This output no longer compiles on Scala 2
@@ -36,6 +37,15 @@ abstract; replace direct <code>new ObjectLens(lens)</code> calls with
 <li class=""><strong>Text format:</strong> printing omits implicit scalar defaults and empty optional
 unboxed messages. Explicitly present defaults are preserved. If you compare
 text output in tests, review the expected output. See <a class="" href="/docs/generated-code#ascii-representation">text format</a>.</li>
+<li class=""><strong>Descriptors and unknown fields.</strong> Recompile code that uses generated
+descriptor case classes such as <code>FeatureSet</code> and <code>FeatureSupport</code>. Update
+pattern matches for their new arities and for the fifth field in
+<code>UnknownFieldSet.Field</code>, which carries group data.</li>
+<li class=""><strong>Proto3 extensions.</strong> Singular proto3 extensions now have presence. Their
+generated Scala accessors return an <code>Option</code>.</li>
+<li class=""><strong>Binary parsing.</strong> Embedded messages and groups honor the configured input
+recursion limit. If an application sets a limit, check that it covers the
+depth of the valid messages it expects to read.</li>
 <li class=""><strong>Editions:</strong> follow the <a class="" href="/docs/editions">Editions guide</a> for supported versions,
 schema features and differences from legacy proto2 behavior.</li>
 <li class=""><strong>JavaScript and Native:</strong> the runtime&#x27;s deprecated <code>ByteString.bytes</code> returns
